@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "rows": 2,
+    "converted": 0,
+    "flagged": 2
+  },
+  "details": {
+    "rows": [
+      {
+        "id": "a",
+        "from": "km",
+        "to": "ha",
+        "input": 1.0,
+        "reason": "incompatible_dimension"
+      },
+      {
+        "id": "b",
+        "from": "K",
+        "to": "degC",
+        "input": -1.0,
+        "reason": "below_absolute_zero"
+      }
+    ]
+  }
+}

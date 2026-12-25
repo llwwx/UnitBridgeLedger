@@ -1,0 +1,22 @@
+{
+  "rows": [
+    {
+      "id": "a",
+      "value": 10,
+      "from": "ha",
+      "to": "m2"
+    },
+    {
+      "id": "b",
+      "value": 32,
+      "from": "degF",
+      "to": "degC"
+    },
+    {
+      "id": "c",
+      "value": 9,
+      "from": "deltaF",
+      "to": "deltaC"
+    }
+  ]
+}

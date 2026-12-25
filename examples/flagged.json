@@ -1,0 +1,16 @@
+{
+  "rows": [
+    {
+      "id": "a",
+      "value": 1,
+      "from": "km",
+      "to": "ha"
+    },
+    {
+      "id": "b",
+      "value": -1,
+      "from": "K",
+      "to": "degC"
+    }
+  ]
+}

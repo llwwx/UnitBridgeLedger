@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "rows": 3,
+    "converted": 3,
+    "flagged": 0
+  },
+  "details": {
+    "rows": [
+      {
+        "id": "a",
+        "from": "ha",
+        "to": "m2",
+        "input": 10.0,
+        "output": 100000.0
+      },
+      {
+        "id": "b",
+        "from": "degF",
+        "to": "degC",
+        "input": 32.0,
+        "output": 0.0
+      },
+      {
+        "id": "c",
+        "from": "deltaF",
+        "to": "deltaC",
+        "input": 9.0,
+        "output": 5.0
+      }
+    ]
+  }
+}
