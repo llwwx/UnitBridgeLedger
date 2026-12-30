@@ -1,38 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="zh-CN">
-<title>UnitBridgeLedger · 面积被当成长度。</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">面积被当成长度。</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">用两份输入文件对照同一组报告字段。</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">rows</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="191" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">converted</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">flagged</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">rows</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="264.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">converted</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">flagged</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="513" y="289" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="289" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="438" viewBox="0 0 1200 438" role="img" aria-labelledby="title desc">
+<title id="title">读数变了，误差怎么换算？</title>
+<desc id="desc">32 °F ± 1.8 °F 换算为 0 °C ± 1 °C。2 ha ± 0.05 ha 的面积换算为 20,000 m² ± 500 m²。</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="438.00" rx="0" fill="#edf5f4" stroke="none" stroke-width="1" />
+<text x="44.0" y="56.0" fill="#163030" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="33.00" font-weight="680" text-anchor="start" letter-spacing="-0.7" xml:space="preserve" >读数和区间宽度分别换算</text>
+<text x="1156.0" y="54.0" fill="#4a5f5f" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="end" letter-spacing="1.7" xml:space="preserve" >uncertainty.json</text>
+<path d="M44.00 83.00 L1156.00 83.00" fill="none" stroke="#c0cccb" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="42.0" y="133.0" fill="#4a5f5f" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >记录</text>
+<text x="263.0" y="133.0" fill="#4a5f5f" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >输入</text>
+<text x="712.0" y="133.0" fill="#4a5f5f" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >输出</text>
+<text x="42.0" y="203.0" fill="#163030" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="630" text-anchor="start" letter-spacing="0" xml:space="preserve" >probe</text>
+<text x="263.0" y="205.0" fill="#163030" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="28.00" font-weight="630" text-anchor="start" letter-spacing="0" xml:space="preserve" >32 ± 1.8 °F</text>
+<path d="M568.00 194.00 L655.00 194.00" fill="none" stroke="#b13626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M655 194 l-11.0 5.94 l0.0 -11.88 Z" fill="#b13626" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="713.0" y="205.0" fill="#006962" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="29.00" font-weight="670" text-anchor="start" letter-spacing="0" xml:space="preserve" >0 ± 1 °C</text>
+<text x="42.0" y="302.0" fill="#163030" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="630" text-anchor="start" letter-spacing="0" xml:space="preserve" >plot</text>
+<path d="M44.00 240.00 L1154.00 240.00" fill="none" stroke="#c0cccb" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="263.0" y="304.0" fill="#163030" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="28.00" font-weight="630" text-anchor="start" letter-spacing="0" xml:space="preserve" >2 ± 0.05 ha</text>
+<path d="M568.00 293.00 L655.00 293.00" fill="none" stroke="#b13626" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M655 293 l-11.0 5.94 l0.0 -11.88 Z" fill="#b13626" stroke="none" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" />
+<text x="713.0" y="304.0" fill="#006962" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="29.00" font-weight="670" text-anchor="start" letter-spacing="0" xml:space="preserve" >20,000 ± 500 m²</text>
+<rect x="0.00" y="370.00" width="1200.00" height="68.00" rx="0" fill="#163030" stroke="none" stroke-width="1" />
+<text x="44.0" y="413.0" fill="#edf5f4" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="21.00" font-weight="650" text-anchor="start" letter-spacing="0" xml:space="preserve" >温度不确定度乘以 5/9，不加偏移量</text>
+<text x="1154.0" y="413.0" fill="#edf5f4" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="19.00" font-weight="560" text-anchor="end" letter-spacing="0" xml:space="preserve" >1.8 × 5/9 = 1</text>
 </svg>

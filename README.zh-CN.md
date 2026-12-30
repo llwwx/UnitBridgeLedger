@@ -1,26 +1,33 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="UnitBridgeLedger · 带维度检查的物理单位转换；绝对温度与温差分开" width="100%">
-
-**同时转换测量值与不确定度，避免把温标偏移加到误差上。**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
-
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/UnitBridgeLedger/actions/workflows/ci.yml)
+
+<img src="assets/banner.zh-CN.svg" alt="UnitBridgeLedger · 读数变了，误差怎么换算？" width="100%">
+
+**成对换算测量值与不确定度，核对单位是否兼容，并确保温度偏移量只作用于读数。**
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
 
-**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+## 一分钟试跑
 
 32 °F 的读数对应 0 °C，1.8 °F 的不确定度对应 1 °C。面积为 2 ± 0.05 ha 的地块转换后为 20,000 ± 500 m²。
+
+在仓库根目录用 Python 3.11 或更高版本运行
 
 ```bash
 python unitbridgeledger.py examples/uncertainty.json --json
 ```
 
 [输入](examples/uncertainty.json) → [完整报告](examples/uncertainty.report.json)，`PASS`，退出码 `0`。
+
+<img src="assets/concept.zh-CN.svg" alt="32 °F ± 1.8 °F 换算为 0 °C ± 1 °C。2 ha ± 0.05 ha 的面积换算为 20,000 m² ± 500 m²。" width="100%">
+
+> 只对温度读数应用偏移量。不确定度仅乘以比例因子的绝对值。
+
+<details>
+<summary>查看 JSON 示例</summary>
 
 输入
 
@@ -34,6 +41,8 @@ python unitbridgeledger.py examples/uncertainty.json --json
 {"rows":2,"converted":2,"flagged":0,"converted_uncertainties":2}
 ```
 
+</details>
+
 ## 为什么偏移只用一次
 
 每行可增加 `uncertainty`，表示用原单位给出的有限、非负绝对量。若换算为 `y = a·x + b`，则 `details.rows[].output_uncertainty` 为 `|a| × uncertainty`，报告同时保留原始不确定度。未提供该字段的行沿用原结构。
@@ -46,7 +55,9 @@ python unitbridgeledger.py examples/uncertainty.json --json
 - 温差被加上偏移量。
 - 比例被当成百分数。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · rows" width="100%">
+## 工作原理
+
+按显式单位表先转到同一维度的基准单位，再转为目标单位。绝对温度包含偏移量，温差只按比例换算。维度不匹配时报告会指出相应行。
 
 ## 快速开始
 
@@ -64,11 +75,7 @@ unitbridgeledger examples/clean.json --json
 unitbridgeledger examples/flagged.json
 ```
 
-<img src="assets/demo.zh-CN.svg" alt="UnitBridgeLedger 两组示例的终端输出及退出码 0 和 1" width="100%">
-
-## 工作原理
-
-按显式单位表先转到同一维度的基准单位，再转为目标单位。绝对温度包含偏移量，温差只按比例换算。维度不匹配时报告会指出相应行。
+<img src="assets/demo.zh-CN.svg" alt="UnitBridgeLedger 终端实录，clean.json 退出码 0，flagged.json 退出码 1" width="100%">
 
 ## 集成示例
 
@@ -158,6 +165,8 @@ unitbridgeledger [-h] [--version] [--json] input
 绝对温度和温差属于不同维度。比例换算要求使用同一无量纲基准。工具不解析任意复合单位，也不处理依赖材料属性的换算。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，仅用标准库，版本 0.1.0，0BSD" width="490">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

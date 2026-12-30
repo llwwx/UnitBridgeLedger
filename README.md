@@ -1,26 +1,33 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="UnitBridgeLedger · Convert scientific table units without mixing dimensions." width="100%">
-
-**Convert measurements and their uncertainty together without offsetting the error bar.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
-
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/UnitBridgeLedger/actions/workflows/ci.yml)
+
+<img src="assets/banner.svg" alt="UnitBridgeLedger · A reading and its uncertainty" width="100%">
+
+**Convert measurements and uncertainties together, applying temperature offsets only to the readings and checking unit compatibility.**
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
 
-**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+## One-minute demo
 
 A reading of 32 °F with an uncertainty of 1.8 °F becomes 0 °C with an uncertainty of 1 °C. A 2 ha plot with a 0.05 ha uncertainty becomes 20,000 ± 500 m².
+
+From the checkout with Python 3.11 or later
 
 ```bash
 python unitbridgeledger.py examples/uncertainty.json --json
 ```
 
 [Input](examples/uncertainty.json) → [Full report](examples/uncertainty.report.json) · `PASS` · exit `0`.
+
+<img src="assets/concept.svg" alt="32 °F ± 1.8 °F becomes 0 °C ± 1 °C. A plot of 2 ha ± 0.05 ha becomes 20,000 m² ± 500 m²." width="100%">
+
+> Apply the offset to the temperature reading only. For uncertainty, multiply by the absolute scale factor.
+
+<details>
+<summary>Inspect the JSON example</summary>
 
 Input
 
@@ -34,6 +41,8 @@ Reported `summary`
 {"rows":2,"converted":2,"flagged":0,"converted_uncertainties":2}
 ```
 
+</details>
+
 ## Why the offset applies once
 
 Add optional `uncertainty` to any row as a finite, nonnegative magnitude in the source unit. For a conversion `y = a·x + b`, `details.rows[].output_uncertainty` is `|a| × uncertainty`. The output includes the original magnitude for comparison. Rows without the field retain their previous structure.
@@ -46,7 +55,9 @@ Use `deltaF` and `deltaC` for standalone temperature differences. Do not mix int
 - A temperature interval receives an offset.
 - A fraction is read as a percent.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · rows" width="100%">
+## How it works
+
+Use an explicit unit registry (length, area, time, mass, concentration fraction, temperature and pressure) and convert via canonical SI units. Support affine absolute temperature and separately temperature intervals; reject dimension mismatch with row witnesses.
 
 ## Quick start
 
@@ -64,11 +75,7 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 unitbridgeledger examples/flagged.json
 ```
 
-<img src="assets/demo.svg" alt="UnitBridgeLedger terminal output for both fixtures, exit codes 0 and 1" width="100%">
-
-## How it works
-
-Use an explicit unit registry (length, area, time, mass, concentration fraction, temperature and pressure) and convert via canonical SI units. Support affine absolute temperature and separately temperature intervals; reject dimension mismatch with row witnesses.
+<img src="assets/demo.svg" alt="UnitBridgeLedger terminal runs, clean.json exits 0 and flagged.json exits 1" width="100%">
 
 ## Integration
 
@@ -158,6 +165,8 @@ Use `--json` for structured output, `--version` for the installed version and `-
 Limited explicit unit set; temperature absolute and interval are distinct dimensions. Fraction units represent the same dimensionless basis only. Does not parse compound units or material-dependent conversions.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, standard library, v0.1.0, 0BSD" width="490">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 

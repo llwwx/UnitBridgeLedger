@@ -1,28 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="en">
-<title>UnitBridgeLedger · Convert scientific table units without mixing dimensions.</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#b9acff" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#b9acff" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#b9acff" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#b9acff" text-anchor="start">UNIT  CONVERSION</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">UnitBridgeLedger</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">Convert scientific table units without mixing</text>
-<text x="40" y="182" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">dimensions.</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="109" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="242.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Local CLI</text>
-<rect x="309" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="341.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#b9acff"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">Example comparison</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">rows</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">Pass</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">3</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">Review</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="350" viewBox="0 0 1200 350" role="img" aria-labelledby="title desc">
+<title id="title">UnitBridgeLedger</title>
+<desc id="desc">A reading and its uncertainty</desc>
+<rect x="0.00" y="0.00" width="1200.00" height="350.00" rx="0" fill="#edf5f4" stroke="none" stroke-width="1" />
+<rect x="759.00" y="0.00" width="441.00" height="350.00" rx="0" fill="#163030" stroke="none" stroke-width="1" />
+<rect x="847.00" y="61.00" width="34.00" height="213.00" rx="17" fill="none" stroke="#edf5f4" stroke-width="3" />
+<circle cx="864.00" cy="271.00" r="32.00" fill="#163030" stroke="#edf5f4" stroke-width="3" />
+<rect x="855.00" y="155.00" width="18.00" height="118.00" rx="8" fill="#f5b952" stroke="none" stroke-width="1" />
+<circle cx="864.00" cy="271.00" r="23.00" fill="#f5b952" stroke="none" stroke-width="1" />
+<path d="M894.00 82.00 L911.00 82.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M894.00 96.00 L903.00 96.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M894.00 110.00 L903.00 110.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M894.00 124.00 L903.00 124.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M894.00 138.00 L903.00 138.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M894.00 152.00 L911.00 152.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M894.00 166.00 L903.00 166.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M894.00 180.00 L903.00 180.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M894.00 194.00 L903.00 194.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M894.00 208.00 L903.00 208.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M894.00 222.00 L911.00 222.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="864.0" y="41.0" fill="#edf5f4" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22.00" font-weight="650" text-anchor="middle" letter-spacing="0" xml:space="preserve" >°F</text>
+<text x="801.0" y="159.0" fill="#f5b952" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="680" text-anchor="middle" letter-spacing="0" xml:space="preserve" >32</text>
+<rect x="1069.00" y="61.00" width="34.00" height="213.00" rx="17" fill="none" stroke="#edf5f4" stroke-width="3" />
+<circle cx="1086.00" cy="271.00" r="32.00" fill="#163030" stroke="#edf5f4" stroke-width="3" />
+<rect x="1077.00" y="155.00" width="18.00" height="118.00" rx="8" fill="#a6e2df" stroke="none" stroke-width="1" />
+<circle cx="1086.00" cy="271.00" r="23.00" fill="#a6e2df" stroke="none" stroke-width="1" />
+<path d="M1056.00 82.00 L1039.00 82.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1056.00 96.00 L1047.00 96.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1056.00 110.00 L1047.00 110.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1056.00 124.00 L1047.00 124.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1056.00 138.00 L1047.00 138.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1056.00 152.00 L1039.00 152.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1056.00 166.00 L1047.00 166.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1056.00 180.00 L1047.00 180.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1056.00 194.00 L1047.00 194.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1056.00 208.00 L1047.00 208.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M1056.00 222.00 L1039.00 222.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1086.0" y="41.0" fill="#edf5f4" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="22.00" font-weight="650" text-anchor="middle" letter-spacing="0" xml:space="preserve" >°C</text>
+<text x="1149.0" y="159.0" fill="#a6e2df" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="24.00" font-weight="680" text-anchor="middle" letter-spacing="0" xml:space="preserve" >0</text>
+<path d="M917.00 152.00 L1034.00 152.00" fill="none" stroke="#edf5f4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 6"/>
+<text x="54.0" y="61.0" fill="#006962" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="16.00" font-weight="600" text-anchor="start" letter-spacing="1.7" xml:space="preserve" >MEASUREMENTS  /  UNCERTAINTY</text>
+<text x="51.0" y="172.0" fill="#163030" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="74.00" font-weight="700" text-anchor="start" letter-spacing="-2" xml:space="preserve" >UnitBridgeLedger</text>
+<text x="51.0" y="231.0" fill="#163030" font-family="Inter, 'Segoe UI', 'Helvetica Neue', Arial, 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="36.00" font-weight="520" text-anchor="start" letter-spacing="-0.6" xml:space="preserve" >A reading and its uncertainty</text>
+<text x="54.0" y="305.0" fill="#b13626" font-family="'SFMono-Regular', Consolas, 'Liberation Mono', 'DejaVu Sans Mono', 'Microsoft YaHei', monospace" font-size="21.00" font-weight="640" text-anchor="start" letter-spacing="0" xml:space="preserve" >32 °F  ±  1.8 °F     →     0 °C  ±  1 °C</text>
 </svg>
