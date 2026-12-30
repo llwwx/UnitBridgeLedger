@@ -110,7 +110,18 @@ unitbridgeledger examples/clean.json --json > report.json
 
 ## Input and output
 
-rows [{id,value,from,to}]; supported m/cm/mm/km, m2/km2/ha, s/min/h, kg/g/mg, fraction/percent/ppm, K/degC/degF, deltaK/deltaC/deltaF, Pa/kPa/hPa. No guessed aliases.
+Each entry in `rows` supplies `id`, `value`, `from` and `to`. Use the exact unit codes below. Aliases are never inferred.
+
+| Quantity | Accepted codes |
+| --- | --- |
+| Length | `m`, `cm`, `mm`, `km` |
+| Area | `m2`, `km2`, `ha` |
+| Time | `s`, `min`, `h` |
+| Mass | `kg`, `g`, `mg` |
+| Fraction | `fraction`, `percent`, `ppm` |
+| Absolute temperature | `K`, `degC`, `degF` |
+| Temperature interval | `deltaK`, `deltaC`, `deltaF` |
+| Pressure | `Pa`, `kPa`, `hPa` |
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 

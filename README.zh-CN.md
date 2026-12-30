@@ -68,7 +68,7 @@ unitbridgeledger examples/flagged.json
 
 ## 工作原理
 
-rows 中每项提供 id、value、from 和 to。按显式单位表检查维度，绝对温度与温差采用不同规则。
+按显式单位表先转到同一维度的基准单位，再转为目标单位。绝对温度包含偏移量，温差只按比例换算。维度不匹配时报告会指出相应行。
 
 ## 集成示例
 
@@ -110,7 +110,18 @@ unitbridgeledger examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`rows` 的每项包含 `id`、`value`、`from` 和 `to`。单位代码按原文匹配，不自动猜测别名。
+
+| 量 | 可用单位代码 |
+| --- | --- |
+| 长度 | `m`、`cm`、`mm`、`km` |
+| 面积 | `m2`、`km2`、`ha` |
+| 时间 | `s`、`min`、`h` |
+| 质量 | `kg`、`g`、`mg` |
+| 比例 | `fraction`、`percent`、`ppm` |
+| 绝对温度 | `K`、`degC`、`degF` |
+| 温差 | `deltaK`、`deltaC`、`deltaF` |
+| 压力 | `Pa`、`kPa`、`hPa` |
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -144,7 +155,7 @@ unitbridgeledger [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-仅支持所列单位，不解析任意复合单位或依赖材料属性的转换。
+绝对温度和温差属于不同维度。比例换算要求使用同一无量纲基准。工具不解析任意复合单位，也不处理依赖材料属性的换算。
 
 ## 开发验证
 
