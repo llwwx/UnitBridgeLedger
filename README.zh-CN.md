@@ -2,7 +2,7 @@
 
 <img src="assets/banner.zh-CN.svg" alt="UnitBridgeLedger · 带维度检查的物理单位转换；绝对温度与温差分开" width="100%">
 
-**带维度检查的物理单位转换；绝对温度与温差分开**
+**同时转换测量值与不确定度，避免把温标偏移加到误差上。**
 
 <img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
@@ -11,6 +11,34 @@
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+**一分钟试跑** · Python 3.11+ · 在仓库根目录运行 · 只需标准库
+
+32 °F 的读数对应 0 °C，1.8 °F 的不确定度对应 1 °C。面积为 2 ± 0.05 ha 的地块转换后为 20,000 ± 500 m²。
+
+```bash
+python unitbridgeledger.py examples/uncertainty.json --json
+```
+
+[输入](examples/uncertainty.json) → [完整报告](examples/uncertainty.report.json)，`PASS`，退出码 `0`。
+
+输入
+
+```json
+{"rows":[{"id":"probe","value":32,"from":"degF","to":"degC","uncertainty":1.8},{"id":"plot","value":2,"from":"ha","to":"m2","uncertainty":0.05}]}
+```
+
+报告中的 `summary`
+
+```json
+{"rows":2,"converted":2,"flagged":0,"converted_uncertainties":2}
+```
+
+## 为什么偏移只用一次
+
+每行可增加 `uncertainty`，表示用原单位给出的有限、非负绝对量。若换算为 `y = a·x + b`，则 `details.rows[].output_uncertainty` 为 `|a| × uncertainty`，报告同时保留原始不确定度。未提供该字段的行沿用原结构。
+
+单独的温差请使用 `deltaF`、`deltaC`，不要与绝对读数混用。这里只换算给定不确定度，不估计置信水平，也不合并多个来源。数值超出范围时逐行标记。
 
 ## 为什么用 UnitBridgeLedger
 

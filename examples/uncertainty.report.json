@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "rows": 2,
+    "converted": 2,
+    "flagged": 0,
+    "converted_uncertainties": 2
+  },
+  "details": {
+    "rows": [
+      {
+        "id": "probe",
+        "from": "degF",
+        "to": "degC",
+        "input": 32.0,
+        "output": 0.0,
+        "input_uncertainty": 1.8,
+        "output_uncertainty": 1.0
+      },
+      {
+        "id": "plot",
+        "from": "ha",
+        "to": "m2",
+        "input": 2.0,
+        "output": 20000.0,
+        "input_uncertainty": 0.05,
+        "output_uncertainty": 500.0
+      }
+    ]
+  }
+}

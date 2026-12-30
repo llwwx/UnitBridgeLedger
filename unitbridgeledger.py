@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Convert scientific table units without mixing dimensions."""
 
 from __future__ import annotations
 
@@ -43,12 +43,42 @@ def _object(pairs):
     return result
 
 
+def _finite_float(value):
+    parsed = float(value)
+    if not math.isfinite(parsed):
+        raise ValueError(f"number out of range: {value}")
+    return parsed
+
+
 def _constant(value):
     raise ValueError(f"invalid JSON constant: {value}")
 
 
 PROJECT = "UnitBridgeLedger"
 TAGLINE = "Convert scientific table units without mixing dimensions."
+
+
+def _convert(value, source, target, uncertainty):
+    """Translate an absolute reading; an uncertainty uses the scale factor only."""
+    if source is None or target is None:
+        return {"reason": "unknown_unit"}
+    dimension, factor, offset = source
+    other, scale, shift = target
+    if dimension != other:
+        return {"reason": "incompatible_dimension"}
+    if dimension == "temperature" and value * factor + offset < -1e-10:
+        return {"reason": "below_absolute_zero"}
+    ratio = factor / scale
+    reading = value * ratio if offset == shift else (value * factor + offset - shift) / scale
+    if not math.isfinite(reading):
+        return {"reason": "numeric_overflow"}
+    converted = {"output": reading}
+    if uncertainty is not None:
+        spread = uncertainty * abs(ratio)
+        if not math.isfinite(spread):
+            return {"reason": "numeric_overflow"}
+        converted.update(input_uncertainty=uncertainty, output_uncertainty=spread)
+    return converted
 
 
 def analyze(data, base_dir):
@@ -84,26 +114,24 @@ def analyze(data, base_dir):
             raise ValueError("invalid conversion")
         seen.add(k)
         e = {"id": k, "from": a, "to": b, "input": v}
-        if a not in registry or b not in registry:
-            e["reason"] = "unknown_unit"
-        else:
-            da, fa, oa = registry[a]
-            db, fb, ob = registry[b]
-            if da != db:
-                e["reason"] = "incompatible_dimension"
-            elif da == "temperature" and v * fa + oa < -1e-10:
-                e["reason"] = "below_absolute_zero"
-            else:
-                e["output"] = (v * fa + oa - ob) / fb
+        uncertainty = num(r["uncertainty"]) if "uncertainty" in r else None
+        if uncertainty is not None and uncertainty < 0:
+            raise ValueError("uncertainty must be nonnegative")
+        e.update(_convert(v, registry.get(a), registry.get(b), uncertainty))
         bad += "reason" in e
         result.append(e)
     if not result:
         raise ValueError("need conversion rows")
-    return report(
+    report_data = report(
         not bad,
         {"rows": len(result), "converted": len(result) - bad, "flagged": bad},
         {"rows": result},
     )
+    if any("uncertainty" in row for row in data["rows"]):
+        report_data["summary"]["converted_uncertainties"] = sum(
+            "output_uncertainty" in row for row in result
+        )
+    return report_data
 
 
 def main(argv=None):
@@ -117,12 +145,13 @@ def main(argv=None):
             ns.input.read_text(encoding="utf-8"),
             object_pairs_hook=_object,
             parse_constant=_constant,
+            parse_float=_finite_float,
         )
         if not isinstance(data, dict):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, ArithmeticError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

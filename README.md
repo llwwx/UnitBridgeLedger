@@ -2,7 +2,7 @@
 
 <img src="assets/banner.svg" alt="UnitBridgeLedger · Convert scientific table units without mixing dimensions." width="100%">
 
-**Convert scientific table units without mixing dimensions.**
+**Convert measurements and their uncertainty together without offsetting the error bar.**
 
 <img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
@@ -11,6 +11,34 @@
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+**One-minute check** · Python 3.11+ · Run from the checkout · Standard library only
+
+A reading of 32 °F with an uncertainty of 1.8 °F becomes 0 °C with an uncertainty of 1 °C. A 2 ha plot with a 0.05 ha uncertainty becomes 20,000 ± 500 m².
+
+```bash
+python unitbridgeledger.py examples/uncertainty.json --json
+```
+
+[Input](examples/uncertainty.json) → [Full report](examples/uncertainty.report.json) · `PASS` · exit `0`.
+
+Input
+
+```json
+{"rows":[{"id":"probe","value":32,"from":"degF","to":"degC","uncertainty":1.8},{"id":"plot","value":2,"from":"ha","to":"m2","uncertainty":0.05}]}
+```
+
+Reported `summary`
+
+```json
+{"rows":2,"converted":2,"flagged":0,"converted_uncertainties":2}
+```
+
+## Why the offset applies once
+
+Add optional `uncertainty` to any row as a finite, nonnegative magnitude in the source unit. For a conversion `y = a·x + b`, `details.rows[].output_uncertainty` is `|a| × uncertainty`. The output includes the original magnitude for comparison. Rows without the field retain their previous structure.
+
+Use `deltaF` and `deltaC` for standalone temperature differences. Do not mix intervals and absolute readings. This operation rescales a supplied uncertainty without estimating confidence or combining independent sources. Values outside the numerical range are flagged per row.
 
 ## Why UnitBridgeLedger?
 
